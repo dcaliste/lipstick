@@ -39,9 +39,11 @@ QT += compositor
 # needed for hardware compositor
 QT += quick-private gui-private core-private compositor-private qml-private
 
+PROTOCOL_PATH = $$system($$pkgConfigExecutable() --variable=pkgdatadir wayland-protocols)
+
 WAYLANDSERVERSOURCES += \
     ../protocol/lipstick-recorder.xml \
-    ../protocol/viewporter.xml \
-    ../protocol/fractional-scale-v1.xml \
+    $$PROTOCOL_PATH/stable/viewporter/viewporter.xml \
+    $$PROTOCOL_PATH/staging/fractional-scale/fractional-scale-v1.xml \
 
 OTHER_FILES += $$PWD/compositor.xml $$PWD/fileservice.xml

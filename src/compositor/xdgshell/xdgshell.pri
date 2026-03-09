@@ -14,6 +14,8 @@ SOURCES += \
     $$PWD/xdgtoplevel.cpp \
     $$PWD/xdgpopup.cpp \
 
-WAYLANDSERVERSOURCES += ../protocol/xdg-shell.xml \
+PROTOCOL_PATH = $$system($$pkgConfigExecutable() --variable=pkgdatadir wayland-protocols)
+
+WAYLANDSERVERSOURCES += $$PROTOCOL_PATH/stable/xdg-shell/xdg-shell.xml \
 
 QT += compositor
